@@ -86,6 +86,7 @@ const DisplayActiveStep = () => {
             dispatch(verificationSubmissionComplete({verificationResult: flattenedResults,
                 })
             );
+            window.location.href = "/consent";
         } catch (error: any) {
             handleOnError(error);
         }

@@ -14,6 +14,8 @@ import { isRTL } from "./utils/i18n";
 import { VerificationMethod } from "./types/data-types";
 import { goToHomeScreen } from "./redux/features/verification/verification.slice";
 import { Verify } from "./pages/Verify";
+import ConsentPage from "./pages/ConsentPage";
+import LandingPage from "./pages/LandingPage";
 import PageTemplate from "./components/PageTemplate";
 
 const methodToPath: Record<VerificationMethod, string> = {
@@ -36,6 +38,14 @@ function switchToVerificationMethod(method: VerificationMethod) {
 let initialHomeLoad = true;
 
 const router = createBrowserRouter([
+  {
+    path: "/consent",
+    element: <ConsentPage />,
+  },
+  {
+    path: "/landing",
+    element: <LandingPage />,
+  },
   {
     path: "/",
     element: <PageTemplate />,
